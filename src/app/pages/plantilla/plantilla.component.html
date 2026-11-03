@@ -1,9 +1,16 @@
 <h1>Plantilla ({{ jugadores().length }} jugadores)</h1>
 
+@if (mensaje(); as m) {
+  <p class="mensaje" [class.error]="m.tipo === 'error'" [class.ok]="m.tipo === 'ok'">
+    {{ m.texto }}
+  </p>
+}
+
 <div class="grid">
   @for (j of jugadores(); track j.codigo) {
     <app-jugador-card
       [jugador]="j"
+      [convocado]="convocatoria.estaConvocado(j.codigo)"
       (convocar)="onConvocar($event)"
       (eliminar)="onEliminar($event)"
     />

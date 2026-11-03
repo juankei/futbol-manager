@@ -9,6 +9,7 @@ import { Jugador } from '../../models/jugador';
 })
 export class JugadorCardComponent {
   @Input({ required: true }) jugador!: Jugador;
+  @Input() convocado = false;
   @Output() convocar = new EventEmitter<Jugador>();
   @Output() eliminar = new EventEmitter<Jugador>();
 

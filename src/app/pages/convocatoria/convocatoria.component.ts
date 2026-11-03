@@ -1,11 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ConvocatoriaService } from '../../services/convocatoria.service';
 
 @Component({
   selector: 'app-convocatoria',
-  imports: [],
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './convocatoria.component.html',
-  styleUrl: './convocatoria.component.css'
+  styleUrls: ['./convocatoria.component.css'],
 })
 export class ConvocatoriaComponent {
-
+  convocatoria = inject(ConvocatoriaService);
 }

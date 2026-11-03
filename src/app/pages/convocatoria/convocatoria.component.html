@@ -1,1 +1,20 @@
-<p>convocatoria works!</p>
+<h1>Convocatoria</h1>
+
+<p class="contador">
+  Jugadores convocados: {{ convocatoria.total() }} / {{ convocatoria.MAX }}
+</p>
+
+@if (convocatoria.total() === 0) {
+  <p>Todavía no hay jugadores convocados.
+    <a routerLink="/plantilla">Ir a la plantilla</a>
+  </p>
+} @else {
+  <ol>
+    @for (j of convocatoria.convocados(); track j.codigo) {
+      <li>
+        {{ j.nombre }} - {{ j.posicion }}
+        <button (click)="convocatoria.retirar(j.codigo)">Retirar</button>
+      </li>
+    }
+  </ol>
+}

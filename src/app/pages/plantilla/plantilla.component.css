@@ -3,3 +3,7 @@
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1rem;
 }
+
+.mensaje { padding: 0.6rem 1rem; border-radius: 6px; }
+.mensaje.ok { background: #e6f6ec; color: #1f7a3d; }
+.mensaje.error { background: #fdeaea; color: #b02a2a; }

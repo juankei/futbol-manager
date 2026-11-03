@@ -11,8 +11,11 @@
   }
 
   <div class="botones">
-    <button (click)="convocar.emit(jugador)" [disabled]="jugador.estado !== 'Disponible'">
-      Convocar
+    <button
+    (click)="convocar.emit(jugador)"
+        [disabled]="jugador.estado !== 'Disponible' || convocado"
+        >
+        {{ convocado ? 'Convocado' : 'Convocar' }}
     </button>
     <button class="peligro" (click)="eliminar.emit(jugador)">Eliminar</button>
   </div>
