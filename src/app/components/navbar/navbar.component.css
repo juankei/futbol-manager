@@ -1,0 +1,3 @@
+nav { display: flex; gap: 1rem; padding: 1rem; background: #1b3a5c; }
+a { color: white; text-decoration: none; }
+a.activo { font-weight: bold; border-bottom: 2px solid white; }
