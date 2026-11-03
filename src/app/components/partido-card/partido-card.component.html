@@ -1,0 +1,10 @@
+<div class="card" [class.finalizado]="partido.estado === 'Finalizado'">
+  <h3>{{ local }} vs {{ visitante }}</h3>
+  <p>{{ partido.competicion }} - {{ partido.fecha }}@if (partido.hora) { - {{ partido.hora }} }</p>
+
+  @if (partido.estado === 'Finalizado') {
+    <p class="resultado">Resultado: {{ partido.resultado }}</p>
+  } @else {
+    <p class="pendiente">Pendiente</p>
+  }
+</div>

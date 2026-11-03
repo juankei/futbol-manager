@@ -1,1 +1,7 @@
-<p>partidos works!</p>
+<h1>Partidos</h1>
+
+<div class="lista">
+  @for (p of partidos(); track p.rival + p.fecha) {
+    <app-partido-card [partido]="p" />
+  }
+</div>
