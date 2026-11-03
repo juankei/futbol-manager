@@ -1,0 +1,22 @@
+.card {
+  border: 1px solid #ccc;
+  border-left: 6px solid #999;
+  border-radius: 8px;
+  padding: 1rem;
+  background: white;
+}
+.card h3 { margin-top: 0; }
+.card p { margin: 0.25rem 0; }
+
+.estado-disponible { border-left-color: #2e9e4f; }
+.estado-lesionado  { border-left-color: #d63031; background: #fff5f5; }
+.estado-sancionado { border-left-color: #e08e0b; background: #fff9ee; }
+
+.aviso { font-weight: bold; }
+.estado-lesionado .aviso  { color: #d63031; }
+.estado-sancionado .aviso { color: #e08e0b; }
+
+.botones { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+button { padding: 0.4rem 0.8rem; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.peligro { background: #d63031; color: white; border: none; border-radius: 4px; }

@@ -4,6 +4,7 @@ import { Jugador } from '../models/jugador';
   providedIn: 'root'
 })
 export class JugadoresService {
+  
 
  private _jugadores = signal<Jugador[]>([
     { codigo: 'JUG-0001', nombre: 'Marc Vidal',     dorsal: 1,  edad: 27, posicion: 'Portero',        estado: 'Disponible' },
@@ -33,5 +34,6 @@ export class JugadoresService {
   eliminarJugador(codigo: string): void {
     this._jugadores.update(jugadores => jugadores.filter(jugador => jugador.codigo !== codigo));
   }
+
   constructor() { }
 }

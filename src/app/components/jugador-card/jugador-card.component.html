@@ -1,0 +1,19 @@
+<div class="card" [class]="'card ' + claseEstado">
+  <h3>{{ jugador.nombre }}</h3>
+  <p>Dorsal: {{ jugador.dorsal }}</p>
+  <p>Edad: {{ jugador.edad }} años</p>
+  <p>Posición: {{ jugador.posicion }}</p>
+
+  @if (jugador.estado === 'Disponible') {
+    <p class="estado">Estado: Disponible</p>
+  } @else {
+    <p class="estado aviso">ESTADO: {{ jugador.estado.toUpperCase() }}</p>
+  }
+
+  <div class="botones">
+    <button (click)="convocar.emit(jugador)" [disabled]="jugador.estado !== 'Disponible'">
+      Convocar
+    </button>
+    <button class="peligro" (click)="eliminar.emit(jugador)">Eliminar</button>
+  </div>
+</div>

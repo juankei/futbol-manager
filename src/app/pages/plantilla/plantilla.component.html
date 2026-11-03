@@ -1,6 +1,13 @@
 <h1>Plantilla ({{ jugadores().length }} jugadores)</h1>
-<ul>
+
+<div class="grid">
   @for (j of jugadores(); track j.codigo) {
-    <li>{{ j.dorsal }} - {{ j.nombre }} - {{ j.posicion }} - {{ j.estado }}</li>
+    <app-jugador-card
+      [jugador]="j"
+      (convocar)="onConvocar($event)"
+      (eliminar)="onEliminar($event)"
+    />
+  } @empty {
+    <p>No hay jugadores en la plantilla.</p>
   }
-</ul>
+</div>
