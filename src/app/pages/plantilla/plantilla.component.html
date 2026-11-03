@@ -1,1 +1,6 @@
-<p>plantilla works!</p>
+<h1>Plantilla ({{ jugadores().length }} jugadores)</h1>
+<ul>
+  @for (j of jugadores(); track j.codigo) {
+    <li>{{ j.dorsal }} - {{ j.nombre }} - {{ j.posicion }} - {{ j.estado }}</li>
+  }
+</ul>

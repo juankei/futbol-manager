@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { JugadoresService } from '../../services/jugadores.service';
 
 @Component({
   selector: 'app-plantilla',
-  imports: [],
+  standalone: true,
   templateUrl: './plantilla.component.html',
-  styleUrl: './plantilla.component.css'
+  styleUrls: ['./plantilla.component.css'],
 })
 export class PlantillaComponent {
-
+  private jugadoresService = inject(JugadoresService);
+  jugadores = this.jugadoresService.jugadores;
 }
