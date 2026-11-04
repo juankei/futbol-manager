@@ -1,1 +1,26 @@
-<p>inicio works!</p>
+<section class="portada">
+  <h1>{{ club }}</h1>
+  <p class="temporada">Temporada {{ temporada }}</p>
+</section>
+
+<section class="datos">
+  <div class="dato">
+    <span class="numero">{{ jugadores().length }}</span>
+    <span class="etiqueta">Jugadores en la plantilla</span>
+  </div>
+
+  <div class="dato">
+    <span class="numero">{{ convocatoria.total() }} / {{ convocatoria.MAX }}</span>
+    <span class="etiqueta">Convocados</span>
+  </div>
+</section>
+
+<section class="proximo">
+  <h2>Próximo partido</h2>
+  @if (proximo; as p) {
+    <p class="enfrentamiento">{{ enfrentamiento }}</p>
+    <p>{{ p.fecha }}@if (p.hora) { - {{ p.hora }} } · {{ p.competicion }}</p>
+  } @else {
+    <p>No hay partidos pendientes.</p>
+  }
+</section>
