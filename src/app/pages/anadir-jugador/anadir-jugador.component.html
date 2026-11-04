@@ -1,1 +1,67 @@
-<p>anadir-jugador works!</p>
+<h1>Añadir jugador</h1>
+
+<form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+
+  <div class="campo">
+    <label for="codigo">Código</label>
+    <input id="codigo" formControlName="codigo" placeholder="JUG-0000" />
+    @if (formulario.controls.codigo.touched && formulario.controls.codigo.errors) {
+      <small class="error">
+        @if (formulario.controls.codigo.errors['required']) { El código es obligatorio }
+        @else if (formulario.controls.codigo.errors['pattern']) { Formato incorrecto: JUG- seguido de 4 números }
+        @else if (formulario.controls.codigo.errors['duplicado']) { Ya existe un jugador con ese código }
+      </small>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" formControlName="nombre" />
+    @if (formulario.controls.nombre.touched && formulario.controls.nombre.errors) {
+      <small class="error">
+        @if (formulario.controls.nombre.errors['required']) { El nombre es obligatorio }
+        @else if (formulario.controls.nombre.errors['minlength']) { Mínimo 3 caracteres }
+      </small>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="dorsal">Dorsal</label>
+    <input id="dorsal" type="number" formControlName="dorsal" />
+    @if (formulario.controls.dorsal.touched && formulario.controls.dorsal.errors) {
+      <small class="error">El dorsal debe estar entre 1 y 99</small>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="edad">Edad</label>
+    <input id="edad" type="number" formControlName="edad" />
+    @if (formulario.controls.edad.touched && formulario.controls.edad.errors) {
+      <small class="error">La edad debe estar entre 16 y 45 años</small>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="posicion">Posición</label>
+    <select id="posicion" formControlName="posicion">
+      <option value="">-- Elige una posición --</option>
+      @for (p of posiciones; track p) {
+        <option [value]="p">{{ p }}</option>
+      }
+    </select>
+    @if (formulario.controls.posicion.touched && formulario.controls.posicion.errors) {
+      <small class="error">Elige una posición</small>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="estado">Estado</label>
+    <select id="estado" formControlName="estado">
+      @for (e of estados; track e) {
+        <option [value]="e">{{ e }}</option>
+      }
+    </select>
+  </div>
+
+  <button type="submit">Añadir jugador</button>
+</form>
