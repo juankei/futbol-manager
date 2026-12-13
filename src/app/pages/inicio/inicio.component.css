@@ -33,3 +33,29 @@
 }
 .proximo h2 { margin-top: 0; }
 .enfrentamiento { font-size: 1.2rem; font-weight: bold; }
+.portada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.portada h1 {
+  margin-bottom: 12px;
+  color: #061b49;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.logo-club {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.temporada {
+  color: #64748b;
+  font-weight: 600;
+  margin-top: 0;
+}

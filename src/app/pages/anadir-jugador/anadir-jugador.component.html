@@ -1,7 +1,8 @@
 <h1>Añadir jugador</h1>
 
 <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
-
+  <!-- Formulario para añadir un nuevo jugador -->
+  <!-- Campo para el código del jugador -->
   <div class="campo">
     <label for="codigo">Código</label>
     <input id="codigo" formControlName="codigo" placeholder="JUG-0000" />
@@ -14,9 +15,10 @@
     }
   </div>
 
+  <!-- Campo para el nombre del jugador -->
   <div class="campo">
     <label for="nombre">Nombre</label>
-    <input id="nombre" formControlName="nombre" />
+    <input id="nombre" formControlName="nombre" placeholder="Cristiano Ronaldo" />
     @if (formulario.controls.nombre.touched && formulario.controls.nombre.errors) {
       <small class="error">
         @if (formulario.controls.nombre.errors['required']) { El nombre es obligatorio }
@@ -25,14 +27,19 @@
     }
   </div>
 
+  <!-- Campo para el dorsal del jugador -->
   <div class="campo">
     <label for="dorsal">Dorsal</label>
     <input id="dorsal" type="number" formControlName="dorsal" />
     @if (formulario.controls.dorsal.touched && formulario.controls.dorsal.errors) {
-      <small class="error">El dorsal debe estar entre 1 y 99</small>
+    <small class="error">
+        @if (formulario.controls.dorsal.errors['duplicado']) { Ese dorsal ya lo tiene otro jugador }
+        @else { El dorsal debe estar entre 1 y 99 }
+    </small>
     }
   </div>
 
+  <!-- Campo para la edad del jugador -->
   <div class="campo">
     <label for="edad">Edad</label>
     <input id="edad" type="number" formControlName="edad" />
@@ -41,6 +48,7 @@
     }
   </div>
 
+  <!-- Campo para la posición del jugador --> 
   <div class="campo">
     <label for="posicion">Posición</label>
     <select id="posicion" formControlName="posicion">
@@ -53,7 +61,7 @@
       <small class="error">Elige una posición</small>
     }
   </div>
-
+  <!-- Campo para el estado del jugador -->
   <div class="campo">
     <label for="estado">Estado</label>
     <select id="estado" formControlName="estado">
@@ -63,5 +71,10 @@
     </select>
   </div>
 
+  <!-- Campo para la foto del jugador -->
+    <div class="campo">
+    <label for="foto">Foto (URL, opcional)</label>
+    <input id="foto" formControlName="foto" placeholder="https://..." />
+</div>
   <button type="submit">Añadir jugador</button>
 </form>

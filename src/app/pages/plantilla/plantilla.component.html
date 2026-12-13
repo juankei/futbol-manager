@@ -1,13 +1,46 @@
+
+<!-- Título de la plantilla con el número de jugadores -->
 <h1>Plantilla ({{ jugadores().length }} jugadores)</h1>
 
+<!-- Buscador y filtro por posición -->
+<div class="buscador">
+  <input
+    type="text"
+    placeholder="Buscar jugador por nombre..."
+    [value]="busqueda()"
+    (input)="alBuscar($event)"
+  />
+
+  <!-- Filtro por posición -->
+  <select [value]="posicionFiltro()" (change)="alFiltrarPosicion($event)">
+    <option value="">Todas las posiciones</option>
+    @for (p of posiciones; track p) {
+      <option [value]="p">{{ p }}</option>
+    }
+  </select>
+
+  <!-- Botón para limpiar los filtros -->
+  @if (busqueda() || posicionFiltro()) {
+    <button class="limpiar" (click)="limpiarBusqueda()">Limpiar</button>
+  }
+</div>
+
+<!-- Resultados filtrados -->
+@if (busqueda() || posicionFiltro()) {
+  <p class="resultados">
+    {{ jugadoresFiltrados().length }} de {{ jugadores().length }} jugadores
+  </p>
+}
+<!-- Mensaje de estado -->
 @if (mensaje(); as m) {
   <p class="mensaje" [class.error]="m.tipo === 'error'" [class.ok]="m.tipo === 'ok'">
     {{ m.texto }}
   </p>
 }
-
+<!-- Lista de jugadores filtrados -->
 <div class="grid">
-  @for (j of jugadores(); track j.codigo) {
+  <!-- Tarjetas de jugadores filtrados -->
+  @for (j of jugadoresFiltrados(); track j.codigo) {
     <app-jugador-card
       [jugador]="j"
       [convocado]="convocatoria.estaConvocado(j.codigo)"
@@ -15,6 +48,12 @@
       (eliminar)="onEliminar($event)"
     />
   } @empty {
-    <p>No hay jugadores en la plantilla.</p>
+    <!-- Mensaje cuando no hay jugadores que coincidan con el filtro -->
+    @if (busqueda() || posicionFiltro()) {
+      <p>No hay jugadores que coincidan con el filtro.</p>
+    } @else {
+      <!-- Mensaje cuando no hay jugadores en la plantilla -->
+      <p>No hay jugadores en la plantilla.</p>
+    }
   }
 </div>

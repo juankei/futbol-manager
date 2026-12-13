@@ -1,20 +1,66 @@
-<h1>Convocatoria</h1>
+<section class="pagina">
+  <h1>Convocatoria</h1>
 
-<p class="contador">
-  Jugadores convocados: {{ convocatoria.total() }} / {{ convocatoria.MAX }}
-</p>
+  <div class="resumen">
+    <!-- cantidad de jugadores convocados -->
+    <p class="contador">
+      Jugadores convocados: <strong>{{ convocatoria.total() }} / {{ convocatoria.MAX }}</strong>
+    </p>
+    <div class="barra">
+      <!-- barra de progreso de jugadores convocados -->
+      <div
+        class="relleno"
+        [class.completa]="convocatoria.total() >= convocatoria.MAX"
+        [style.width.%]="(convocatoria.total() / convocatoria.MAX) * 100"
+      ></div>
+    </div>
+  </div>
 
-@if (convocatoria.total() === 0) {
-  <p>Todavía no hay jugadores convocados.
-    <a routerLink="/plantilla">Ir a la plantilla</a>
-  </p>
-} @else {
-  <ol>
-    @for (j of convocatoria.convocados(); track j.codigo) {
-      <li>
-        {{ j.nombre }} - {{ j.posicion }}
-        <button (click)="convocatoria.retirar(j.codigo)">Retirar</button>
-      </li>
+  <!-- mensaje cuando no hay jugadores convocados -->
+  @if (convocatoria.total() === 0) {
+    <p class="vacio">
+      Todavía no hay jugadores convocados.
+      <a routerLink="/plantilla">Ir a la plantilla</a>
+    </p>
+  } @else {
+    <!-- opción para agrupar por posición -->
+    <label class="interruptor">
+      <input type="checkbox" [checked]="agrupar()" (change)="alCambiarAgrupar($event)" />
+      Agrupar por posición
+    </label>
+
+    @if (agrupar()) {
+      @for (g of grupos(); track g.posicion) {
+        <div class="grupo">
+          <!-- encabezado del grupo de jugadores por posición -->
+          <h2>
+            {{ etiquetas[g.posicion] }}
+            <span class="cuenta">{{ g.jugadores.length }}</span>
+          </h2>
+          <ul>
+            @for (j of g.jugadores; track j.codigo) {
+              <li>
+                <span class="dorsal">{{ j.dorsal }}</span>
+                <span class="nombre">{{ j.nombre }}</span>
+                <button (click)="convocatoria.retirar(j.codigo)">Retirar</button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    } @else {
+      <div class="grupo">
+        <ul>
+          @for (j of convocatoria.convocados(); track j.codigo) {
+            <li>
+              <span class="dorsal">{{ j.dorsal }}</span>
+              <span class="nombre">{{ j.nombre }}</span>
+              <span class="posicion">{{ j.posicion }}</span>
+              <button (click)="convocatoria.retirar(j.codigo)">Retirar</button>
+            </li>
+          }
+        </ul>
+      </div>
     }
-  </ol>
-}
+  }
+</section>

@@ -1,15 +1,24 @@
+
+<!-- Tarjeta que muestra la información del jugador -->
 <div class="card" [class]="'card ' + claseEstado">
   <h3>{{ jugador.nombre }}</h3>
+  <img
+  class="foto"
+  [src]="jugador.foto || porDefecto"
+  [alt]="'Foto de ' + jugador.nombre"
+  (error)="alFallar($event)"
+/>
   <p>Dorsal: {{ jugador.dorsal }}</p>
   <p>Edad: {{ jugador.edad }} años</p>
   <p>Posición: {{ jugador.posicion }}</p>
 
+  <!-- Muestra el estado del jugador -->
   @if (jugador.estado === 'Disponible') {
     <p class="estado">Estado: Disponible</p>
   } @else {
     <p class="estado aviso">ESTADO: {{ jugador.estado.toUpperCase() }}</p>
   }
-
+  <!-- Botones para convocar o eliminar al jugador -->
   <div class="botones">
     <button
     (click)="convocar.emit(jugador)"

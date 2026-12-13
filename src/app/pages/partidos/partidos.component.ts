@@ -10,6 +10,8 @@ import { PartidoCardComponent } from '../../components/partido-card/partido-card
   styleUrl: './partidos.component.css',
 })
 export class PartidosComponent {
+  // Servicio de partidos
   private partidosService = inject(PartidosService);
+  // Lista de partidos
   partidos = this.partidosService.partidos;
 }

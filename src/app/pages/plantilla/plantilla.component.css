@@ -1,9 +1,51 @@
+.buscador {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 640px;
+  margin: 0 0 1rem;
+}
+.buscador input {
+  flex: 1;
+  min-width: 200px;
+}
+.buscador select {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #c3ccd6;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+}
+.buscador select:focus {
+  outline: none;
+  border-color: #3b6ea5;
+  box-shadow: 0 0 0 3px rgba(59, 110, 165, 0.2);
+}
+.limpiar {
+  padding: 0 1rem;
+  cursor: pointer;
+  background: #e8edf2;
+  border: 1px solid #c3ccd6;
+  border-radius: 8px;
+}
+.limpiar:hover { background: #dbe3ea; }
+.resultados { color: #555; margin: 0 0 1rem; }
+.mensaje {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  margin: 0 0 1rem;
+}
+.mensaje.ok {
+  background: #e6f4ea;
+  color: #2e7d32;
+}
+.mensaje.error {
+  background: #fbe9e7;
+  color: #d32f2f;
+} 
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1rem;
 }
-
-.mensaje { padding: 0.6rem 1rem; border-radius: 6px; }
-.mensaje.ok { background: #e6f6ec; color: #1f7a3d; }
-.mensaje.error { background: #fdeaea; color: #b02a2a; }

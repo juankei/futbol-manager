@@ -1,7 +1,8 @@
+<!-- Tarjeta que muestra la información de uan partido -->
 <div class="card" [class.finalizado]="partido.estado === 'Finalizado'">
   <h3>{{ local }} vs {{ visitante }}</h3>
   <p>{{ partido.competicion }} - {{ partido.fecha }}@if (partido.hora) { - {{ partido.hora }} }</p>
-
+  <!-- Muestra la competición, fecha y hora del partido -->
   @if (partido.estado === 'Finalizado') {
     <p class="resultado">Resultado: {{ partido.resultado }}</p>
   } @else {

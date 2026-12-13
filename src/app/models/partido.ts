@@ -1,3 +1,4 @@
+// Modelo que representa un partido del equipo
 export interface Partido {
   rival: string;
   fecha: string;          

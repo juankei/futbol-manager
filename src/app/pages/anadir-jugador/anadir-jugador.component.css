@@ -1,9 +1,85 @@
-form { max-width: 420px; background: white; padding: 1.25rem; border-radius: 8px; border: 1px solid #ccc; }
-.campo { display: flex; flex-direction: column; margin-bottom: 1rem; }
-label { font-weight: bold; margin-bottom: 0.25rem; }
-input, select { padding: 0.5rem; border: 1px solid #aaa; border-radius: 4px; }
+h1 {
+  text-align: center;
+  color: #1b3a5c;
+  margin-bottom: 0;
+}
+
+form {
+  max-width: 440px;
+  margin: 1.5rem auto 2rem;
+  background: white;
+  padding: 1.75rem;
+  border-radius: 12px;
+  border: 1px solid #e1e6ec;
+  box-shadow: 0 6px 20px rgba(27, 58, 92, 0.1);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.1rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1b3a5c;
+  margin-bottom: 0.35rem;
+}
+
+input,
+select {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #c3ccd6;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fafbfc;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #3b6ea5;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 110, 165, 0.2);
+}
+
 input.ng-invalid.ng-touched,
-select.ng-invalid.ng-touched { border-color: #d63031; }
-.error { color: #d63031; margin-top: 0.25rem; }
-button { padding: 0.6rem 1.2rem; cursor: pointer; background: #1b3a5c; color: white; border: none; border-radius: 4px; }
-button:hover { background: #16324a; }
+select.ng-invalid.ng-touched {
+  border-color: #d63031;
+  background: #fff8f8;
+}
+
+input.ng-invalid.ng-touched:focus,
+select.ng-invalid.ng-touched:focus {
+  box-shadow: 0 0 0 3px rgba(214, 48, 49, 0.2);
+}
+
+.error {
+  color: #d63031;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
+
+button {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  background: #1b3a5c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: #16324a;
+}
+
+button:active {
+  transform: scale(0.98);
+}

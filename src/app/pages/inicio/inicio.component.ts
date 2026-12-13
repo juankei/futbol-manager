@@ -10,20 +10,27 @@ import { ConvocatoriaService } from '../../services/convocatoria.service';
   styleUrl: './inicio.component.css',
 })
 export class InicioComponent {
+  // Servicio de jugadores
   private jugadoresService = inject(JugadoresService);
+  // Servicio de partidos
   private partidosService = inject(PartidosService);
+  // Servicio de convocatoria
   convocatoria = inject(ConvocatoriaService);
-
-  readonly club = '???';
+  // Nombre del club
+  readonly club = 'Inter Mitentes FC';
+  // Temporada actual
   readonly temporada = '2026/2027';
-
+  // Lista de jugadores
   jugadores = this.jugadoresService.jugadores;
 
+  // Próximo partido
   get proximo() {
     return this.partidosService.proximoPartido();
   }
 
+  // Enfrentamiento del próximo partido
   get enfrentamiento(): string {
+    // Obtiene el próximo partido
     const p = this.proximo;
     if (!p) return '';
     return p.condicion === 'Local' ? `${this.club} - ${p.rival}` : `${p.rival} - ${this.club}`;
